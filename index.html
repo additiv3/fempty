@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-83C6PuhD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-cQ5Z8v06.css">
+  <script type="module" crossorigin src="./assets/index-CLccpw6E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DdBPVdxo.css">
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
@@ -32,6 +32,9 @@
     <button type="button" value="50">50 %</button>
     <button type="button" value="100">100 %</button>
   </nav>
+
+  <button id="skill-shield" type="button" class="skill" hidden></button>
+  <button id="skill-haste" type="button" class="skill" hidden></button>
 
   <div id="cell-menu" hidden></div>
 
@@ -69,6 +72,32 @@
     <header><button id="world-back" type="button" class="round" aria-label="Zurück">‹</button><h2 id="world-name"></h2><b id="world-stars"></b></header>
     <div id="dish"></div>
     <p id="world-note" class="small"></p>
+    <div id="world-actions">
+      <button id="to-lab" type="button" class="secondary"></button>
+      <button id="to-expedition" type="button" class="secondary"></button>
+    </div>
+  </section>
+
+  <section id="lab" class="screen list" hidden>
+    <header><button id="lab-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Forschung</h2><b id="lab-stars"></b></header>
+    <div id="lab-tree"></div>
+    <div id="lab-detail"></div>
+    <button id="lab-reset" type="button" class="secondary">Neu verteilen (kostenlos)</button>
+  </section>
+
+  <section id="expedition" class="screen list" hidden>
+    <header><button id="expedition-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Expedition</h2><b id="expedition-best"></b></header>
+    <div id="expedition-body"></div>
+  </section>
+
+  <section id="backup" class="screen" hidden>
+    <h2>Spielstand</h2>
+    <p>Dieser Text ist dein ganzer Fortschritt. Bewahr ihn in einer Notiz auf oder schick ihn auf ein anderes Handy.</p>
+    <button id="backup-copy" type="button" class="primary">Text kopieren</button>
+    <textarea id="backup-text" rows="3" aria-label="Spielstand als Text" placeholder="Hier einen gesicherten Text einfügen" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button id="backup-load" type="button" class="secondary">Wiederherstellen</button>
+    <p id="backup-note" class="small" role="status"></p>
+    <button id="backup-done" type="button" class="secondary">Zurück</button>
   </section>
 
   <section id="level" class="screen" hidden>
@@ -76,6 +105,7 @@
     <h2 id="level-name"></h2>
     <p id="level-story"></p>
     <div id="level-choice" class="choice" role="group" aria-label="Stärke der Gegner"></div>
+    <div id="level-people" class="people"></div>
     <button id="level-play" type="button" class="primary">Spielen</button>
     <button id="level-back" type="button" class="secondary">Zurück</button>
   </section>
@@ -118,6 +148,7 @@
     <button id="set-sounds" type="button" class="switch" role="switch"><b>Töne</b>wenn etwas passiert</button>
     <button id="set-calm" type="button" class="switch" role="switch"><b>Weniger Effekte</b>für ältere Handys und empfindliche Augen</button>
     <p class="small">Kein Ton auf dem iPhone? Prüfe den Stummschalter und die Lautstärke.</p>
+    <button id="to-backup" type="button" class="secondary">Spielstand sichern</button>
     <button id="settings-done" type="button" class="primary">Fertig</button>
   </section>
 
