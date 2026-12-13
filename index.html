@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-CLccpw6E.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DdBPVdxo.css">
+  <script type="module" crossorigin src="./assets/index-CGvUaOf-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-NOiV9dzY.css">
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
@@ -38,10 +38,16 @@
 
   <div id="cell-menu" hidden></div>
 
+  <div id="wait" hidden>
+    <p id="wait-text" role="status"></p>
+    <button id="wait-button" type="button" class="primary" hidden></button>
+  </div>
+
   <section id="start" class="screen">
     <div id="title"><h1>fempty</h1><p>Bring das Licht zurück.</p></div>
     <div id="menu">
       <button id="play" type="button" class="primary">Spielen</button>
+      <button id="start-online" type="button" class="secondary" hidden>Zu zweit spielen</button>
       <button id="start-help" type="button" class="secondary">So geht’s</button>
       <button id="start-settings" type="button" class="secondary">Einstellungen</button>
       <button id="start-workshop" type="button" class="secondary" hidden>Werkstatt</button>
@@ -90,6 +96,11 @@
     <div id="expedition-body"></div>
   </section>
 
+  <section id="online" class="screen list" hidden>
+    <header><button id="online-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Zu zweit</h2></header>
+    <div id="online-body"></div>
+  </section>
+
   <section id="backup" class="screen" hidden>
     <h2>Spielstand</h2>
     <p>Dieser Text ist dein ganzer Fortschritt. Bewahr ihn in einer Notiz auf oder schick ihn auf ein anderes Handy.</p>
@@ -123,7 +134,8 @@
   </section>
 
   <section id="pause" class="screen" hidden>
-    <h2>Pause</h2>
+    <h2 id="pause-title">Pause</h2>
+    <p id="pause-note" class="small"></p>
     <ul id="legend"></ul>
     <button id="resume" type="button" class="primary">Weiter</button>
     <button id="restart" type="button" class="secondary">Neu starten</button>
@@ -135,7 +147,7 @@
     <div id="result-stars"></div>
     <h2 id="result-title"></h2>
     <p id="result-reason"></p>
-    <dl><div><dt>Dauer</dt><dd id="result-time"></dd></div><div class="workshop"><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <dl><div id="score" hidden><dt>Duelle</dt><dd id="result-score"></dd></div><div><dt>Dauer</dt><dd id="result-time"></dd></div><div class="workshop"><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
     <p id="result-tip" class="small"></p>
     <button id="next" type="button" class="primary">Weiter</button>
     <button id="again" type="button" class="primary">Nochmal</button>
