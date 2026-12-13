@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-CGvUaOf-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-NOiV9dzY.css">
+  <script type="module" crossorigin src="./assets/index-CRZZfH_F.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D0KRZkHa.css">
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
@@ -27,7 +27,7 @@
   </header>
   <div id="meter" aria-hidden="true"></div>
   <p id="hint"></p>
-  <nav id="controls" aria-label="Wie viele Einheiten losfliegen">
+  <nav id="controls" aria-label="Wie viele Photonen losfliegen">
     <button type="button" value="25">25 %</button>
     <button type="button" value="50">50 %</button>
     <button type="button" value="100">100 %</button>
@@ -60,8 +60,10 @@
     <ul>
       <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="8" cy="26" r="6"/><circle class="grey" cx="26" cy="8" r="6"/><path d="M14 20l6-6m-4 0h4v4"/></svg>
         <span>Wisch von deiner Zelle zum Ziel. Streichst du über mehrere eigene, fliegen alle mit.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 17c2-3 4-3 6 0s4 8 6 1 3-14 6-1 4 2 6-1 4-2 6 0"/></svg>
+        <span>Jeder Lichtpunkt ist ein Photon. Später lernst du den Femtopuls: Was gleichzeitig trifft, zählt mehr.</span></li>
       <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M27 24V15a6 6 0 0 0-6-6H7m5-5L7 9l5 5"/><circle class="full" cx="27" cy="28" r="3"/></svg>
-        <span>Tipp einen fliegenden Schwarm an, dann kehrt er um. Das geht nur einmal.</span></li>
+        <span>Tipp einen fliegenden Puls an, dann kehrt er um. Das geht nur einmal.</span></li>
       <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="pink" cx="17" cy="17" r="11"/><path class="pink" d="M17 11v6l4 3"/></svg>
         <span>Nach 6 Minuten gewinnt, wer mehr Zellen hat.</span></li>
     </ul>
@@ -76,9 +78,12 @@
 
   <section id="world" class="screen list" hidden>
     <header><button id="world-back" type="button" class="round" aria-label="Zurück">‹</button><h2 id="world-name"></h2><b id="world-stars"></b></header>
+    <div id="world-chapters" class="choice" role="group" aria-label="Kapitel"></div>
     <div id="dish"></div>
     <p id="world-note" class="small"></p>
     <div id="world-actions">
+      <button id="to-daily" type="button" class="secondary"></button>
+      <button id="to-rank" type="button" class="secondary"></button>
       <button id="to-lab" type="button" class="secondary"></button>
       <button id="to-expedition" type="button" class="secondary"></button>
     </div>
@@ -94,6 +99,16 @@
   <section id="expedition" class="screen list" hidden>
     <header><button id="expedition-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Expedition</h2><b id="expedition-best"></b></header>
     <div id="expedition-body"></div>
+  </section>
+
+  <section id="daily" class="screen list" hidden>
+    <header><button id="daily-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Karte des Tages</h2></header>
+    <div id="daily-body"></div>
+  </section>
+
+  <section id="rank" class="screen list" hidden>
+    <header><button id="rank-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Dein Rang</h2></header>
+    <div id="rank-body"></div>
   </section>
 
   <section id="online" class="screen list" hidden>
@@ -116,6 +131,7 @@
     <h2 id="level-name"></h2>
     <p id="level-story"></p>
     <div id="level-choice" class="choice" role="group" aria-label="Stärke der Gegner"></div>
+    <p id="level-times" class="small"></p>
     <div id="level-people" class="people"></div>
     <button id="level-play" type="button" class="primary">Spielen</button>
     <button id="level-back" type="button" class="secondary">Zurück</button>
@@ -147,7 +163,8 @@
     <div id="result-stars"></div>
     <h2 id="result-title"></h2>
     <p id="result-reason"></p>
-    <dl><div id="score" hidden><dt>Duelle</dt><dd id="result-score"></dd></div><div><dt>Dauer</dt><dd id="result-time"></dd></div><div class="workshop"><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <dl><div id="score" hidden><dt>Duelle</dt><dd id="result-score"></dd></div><div><dt>Dauer</dt><dd id="result-time"></dd></div><div id="best"><dt>Bestzeit</dt><dd id="result-best"></dd></div><div id="goal"><dt>Goldziel</dt><dd id="result-goal"></dd></div><div class="workshop"><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <div id="result-gain" hidden></div>
     <p id="result-tip" class="small"></p>
     <button id="next" type="button" class="primary">Weiter</button>
     <button id="again" type="button" class="primary">Nochmal</button>

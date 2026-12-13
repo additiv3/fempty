@@ -1,6 +1,6 @@
 /* fempty – Offline-Speicher. Vorlage: vite.config.ts trägt Name und Dateiliste ein und schreibt dist/sw.js. */
-const CACHE = "fempty-6dac3f3677be";
-const FILES = ["./","apple-touch-icon.png","assets/firebaseStore-Bdn_1gr4.js","assets/index-CGvUaOf-.js","assets/index-NOiV9dzY.css","assets/oxanium-latin-600-normal-DNQhW0y0.woff","assets/oxanium-latin-600-normal-DW9ldEDP.woff2","assets/oxanium-latin-700-normal-b_KP-pae.woff","assets/oxanium-latin-700-normal-l0hKEjh4.woff2","icon-192.png","icon-512.png","index.html","manifest.webmanifest"];
+const CACHE = "fempty-f0cabbd887ca";
+const FILES = ["./","apple-touch-icon.png","assets/firebaseStore-Bdn_1gr4.js","assets/index-CRZZfH_F.js","assets/index-D0KRZkHa.css","assets/oxanium-latin-600-normal-DNQhW0y0.woff","assets/oxanium-latin-600-normal-DW9ldEDP.woff2","assets/oxanium-latin-700-normal-b_KP-pae.woff","assets/oxanium-latin-700-normal-l0hKEjh4.woff2","icon-192.png","icon-512.png","index.html","manifest.webmanifest"];
 const PREFIX = 'fempty-'; // additiv3.github.io teilt sich den Speicher mit anderen Apps: nur eigene Einträge anfassen
 
 // Erst wenn wirklich alle Dateien da sind, gilt die neue Version als eingerichtet.
