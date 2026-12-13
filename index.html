@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-B2APaj5I.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DcaVpyL7.css">
+  <script type="module" crossorigin src="./assets/index-83C6PuhD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-cQ5Z8v06.css">
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
@@ -36,11 +36,12 @@
   <div id="cell-menu" hidden></div>
 
   <section id="start" class="screen">
-    <div id="title"><h1>fempty</h1><p>Erobere alle Zellen deiner Gegner.</p></div>
+    <div id="title"><h1>fempty</h1><p>Bring das Licht zurück.</p></div>
     <div id="menu">
       <button id="play" type="button" class="primary">Spielen</button>
       <button id="start-help" type="button" class="secondary">So geht’s</button>
       <button id="start-settings" type="button" class="secondary">Einstellungen</button>
+      <button id="start-workshop" type="button" class="secondary" hidden>Werkstatt</button>
       <p id="version" class="small"></p>
     </div>
   </section>
@@ -58,8 +59,29 @@
     <button id="help-done" type="button" class="primary">Verstanden</button>
   </section>
 
+  <section id="story" class="screen" hidden>
+    <p id="story-text"></p>
+    <p class="small">Zum Weiterlesen tippen</p>
+    <button id="story-skip" type="button">Überspringen</button>
+  </section>
+
+  <section id="world" class="screen list" hidden>
+    <header><button id="world-back" type="button" class="round" aria-label="Zurück">‹</button><h2 id="world-name"></h2><b id="world-stars"></b></header>
+    <div id="dish"></div>
+    <p id="world-note" class="small"></p>
+  </section>
+
+  <section id="level" class="screen" hidden>
+    <div id="level-preview"></div>
+    <h2 id="level-name"></h2>
+    <p id="level-story"></p>
+    <div id="level-choice" class="choice" role="group" aria-label="Stärke der Gegner"></div>
+    <button id="level-play" type="button" class="primary">Spielen</button>
+    <button id="level-back" type="button" class="secondary">Zurück</button>
+  </section>
+
   <section id="maps" class="screen list" hidden>
-    <header><button id="maps-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Karten</h2></header>
+    <header><button id="maps-back" type="button" class="round" aria-label="Zurück">‹</button><h2>Werkstatt</h2></header>
     <div id="levels" class="choice" role="group" aria-label="Stärke der Gegner">
       <button type="button" value="easy">Leicht</button>
       <button type="button" value="medium">Mittel</button>
@@ -67,6 +89,7 @@
     </div>
     <div id="map-list"></div>
     <button id="new-map" type="button" class="secondary">Eigene Karte bauen</button>
+    <button id="forget" type="button" class="secondary">Fortschritt löschen</button>
   </section>
 
   <section id="pause" class="screen" hidden>
@@ -79,9 +102,12 @@
   </section>
 
   <section id="result" class="screen" hidden>
+    <div id="result-stars"></div>
     <h2 id="result-title"></h2>
     <p id="result-reason"></p>
-    <dl><div><dt>Dauer</dt><dd id="result-time"></dd></div><div><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <dl><div><dt>Dauer</dt><dd id="result-time"></dd></div><div class="workshop"><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <p id="result-tip" class="small"></p>
+    <button id="next" type="button" class="primary">Weiter</button>
     <button id="again" type="button" class="primary">Nochmal</button>
     <button id="home" type="button" class="secondary">Andere Karte</button>
   </section>
