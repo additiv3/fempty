@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>fempty</title>
+  <meta name="description" content="Erobere Zelle um Zelle mit einem Wisch.">
+  <meta name="theme-color" content="#07040f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="fempty">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
+  <script type="module" crossorigin src="./assets/index-kyGmnbLq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-OewoxLgc.css">
+</head>
+<body>
+  <canvas id="background" aria-hidden="true"></canvas>
+  <canvas id="field" aria-label="Spielfeld"></canvas>
+
+  <header id="hud">
+    <button id="pause-button" type="button" aria-label="Pause"><i></i><i></i></button>
+    <div id="bar" aria-hidden="true"><i id="bar-1"></i><i id="bar-2"></i></div>
+    <div id="clock" aria-label="Restzeit"></div>
+  </header>
+  <div id="meter" aria-hidden="true"></div>
+  <p id="hint"></p>
+  <nav id="controls" aria-label="Wie viele Einheiten losfliegen">
+    <button type="button" value="25">25 %</button>
+    <button type="button" value="50">50 %</button>
+    <button type="button" value="100">100 %</button>
+  </nav>
+
+  <section id="start" class="screen">
+    <h1>fempty</h1>
+    <p>Erobere alle pinken Zellen.</p>
+    <ul>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="8" cy="26" r="6"/><circle class="grey" cx="26" cy="8" r="6"/><path d="M14 20l6-6m-4 0h4v4"/></svg>
+        <span>Wisch von deiner Zelle zum Ziel. Streichst du über mehrere eigene, fliegen alle mit.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M27 24V15a6 6 0 0 0-6-6H7m5-5L7 9l5 5"/><circle class="full" cx="27" cy="28" r="3"/></svg>
+        <span>Tipp einen fliegenden Schwarm an, dann kehrt er um. Das geht nur einmal.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="pink" cx="17" cy="17" r="11"/><path class="pink" d="M17 11v6l4 3"/></svg>
+        <span>Nach 6 Minuten gewinnt, wer mehr Zellen hat.</span></li>
+    </ul>
+    <button id="play" type="button" class="primary">Spielen</button>
+    <p id="version" class="small"></p>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h2>Pause</h2>
+    <button id="resume" type="button" class="primary">Weiter</button>
+    <button id="restart" type="button" class="secondary">Neu starten</button>
+    <button id="quit" type="button" class="secondary">Runde beenden</button>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <h2 id="result-title"></h2>
+    <p id="result-reason"></p>
+    <dl><div><dt>Dauer</dt><dd id="result-time"></dd></div><div><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
+    <button id="again" type="button" class="primary">Nochmal</button>
+    <button id="home" type="button" class="secondary">Zur Startseite</button>
+  </section>
+
+</body>
+</html>
