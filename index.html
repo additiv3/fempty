@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BTfxpjEf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-LSqCsg9K.css">
+  <script type="module" crossorigin src="./assets/index-B2APaj5I.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcaVpyL7.css">
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
@@ -36,8 +36,17 @@
   <div id="cell-menu" hidden></div>
 
   <section id="start" class="screen">
-    <h1>fempty</h1>
-    <p>Erobere alle Zellen deiner Gegner.</p>
+    <div id="title"><h1>fempty</h1><p>Erobere alle Zellen deiner Gegner.</p></div>
+    <div id="menu">
+      <button id="play" type="button" class="primary">Spielen</button>
+      <button id="start-help" type="button" class="secondary">So geht’s</button>
+      <button id="start-settings" type="button" class="secondary">Einstellungen</button>
+      <p id="version" class="small"></p>
+    </div>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <h2>So geht’s</h2>
     <ul>
       <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="8" cy="26" r="6"/><circle class="grey" cx="26" cy="8" r="6"/><path d="M14 20l6-6m-4 0h4v4"/></svg>
         <span>Wisch von deiner Zelle zum Ziel. Streichst du über mehrere eigene, fliegen alle mit.</span></li>
@@ -46,8 +55,7 @@
       <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="pink" cx="17" cy="17" r="11"/><path class="pink" d="M17 11v6l4 3"/></svg>
         <span>Nach 6 Minuten gewinnt, wer mehr Zellen hat.</span></li>
     </ul>
-    <button id="play" type="button" class="primary">Spielen</button>
-    <p id="version" class="small"></p>
+    <button id="help-done" type="button" class="primary">Verstanden</button>
   </section>
 
   <section id="maps" class="screen list" hidden>
@@ -66,6 +74,7 @@
     <ul id="legend"></ul>
     <button id="resume" type="button" class="primary">Weiter</button>
     <button id="restart" type="button" class="secondary">Neu starten</button>
+    <button id="pause-settings" type="button" class="secondary">Einstellungen</button>
     <button id="quit" type="button" class="secondary">Runde beenden</button>
   </section>
 
@@ -75,6 +84,15 @@
     <dl><div><dt>Dauer</dt><dd id="result-time"></dd></div><div><dt>Flüssigkeit</dt><dd id="result-frames"></dd></div></dl>
     <button id="again" type="button" class="primary">Nochmal</button>
     <button id="home" type="button" class="secondary">Andere Karte</button>
+  </section>
+
+  <section id="settings" class="screen" hidden>
+    <h2>Einstellungen</h2>
+    <button id="set-music" type="button" class="switch" role="switch"><b>Musik</b>wird dichter, wenn gekämpft wird</button>
+    <button id="set-sounds" type="button" class="switch" role="switch"><b>Töne</b>wenn etwas passiert</button>
+    <button id="set-calm" type="button" class="switch" role="switch"><b>Weniger Effekte</b>für ältere Handys und empfindliche Augen</button>
+    <p class="small">Kein Ton auf dem iPhone? Prüfe den Stummschalter und die Lautstärke.</p>
+    <button id="settings-done" type="button" class="primary">Fertig</button>
   </section>
 
   <section id="editor" hidden>
